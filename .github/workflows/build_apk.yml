@@ -1,0 +1,37 @@
+name: AndroYayin APK Olustur
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodlari Al
+        uses: actions/checkout@v4
+
+      - name: Java Kurulumu
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Flutter Kurulumu
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Eksik Android Dosyalarini Tamamla ve APK Uret
+        run: |
+          flutter create .
+          flutter pub get
+          flutter build apk --release
+
+      - name: Uretilen APK Dosyasini Indirmeye Hazirla
+        uses: actions/upload-artifact@v4
+        with:
+          name: AndroYayin-DJ-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
