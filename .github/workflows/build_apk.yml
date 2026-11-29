@@ -24,9 +24,11 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Eksik Android Dosyalarini Tamamla ve APK Uret
+      - name: Temiz Android Yapisi Olustur ve Izinleri Ekle
         run: |
-          flutter create .
+          rm -rf android
+          flutter create --project-name androyayin --org com.androyayin .
+          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/><uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/><uses-permission android:name="android.permission.FOREGROUND_SERVICE"/><application|' android/app/src/main/AndroidManifest.xml
           flutter pub get
           flutter build apk --release
 
